@@ -1,12 +1,12 @@
 {
   "name": "oc-rhythms",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "lockfileVersion": 3,
   "requires": true,
   "packages": {
     "": {
       "name": "oc-rhythms",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "license": "UNLICENSED",
       "os": [
         "darwin",

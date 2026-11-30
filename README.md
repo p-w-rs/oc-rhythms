@@ -28,7 +28,7 @@ names; when it is unclear it asks.
 
 | Tool | |
 |---|---|
-| `rhythms_list` | Accounts, who is signed in, which workspace, what the agent may do; also in the tool description |
+| `rhythms_list` | Accounts, who is signed in, which workspace, what the agent may do; accounts and workspace are also in the tool description |
 | `rhythms_find_actions` | Search Rhythms' ~70 actions by keyword; `names=[...]` returns exact parameters |
 | `rhythms_run` | Run an action |
 | `rhythms_account_upsert` / `_remove`, `rhythms_signin`, `rhythms_refresh` | Setup |

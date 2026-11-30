@@ -111,7 +111,8 @@ test("browser sign-in as a public client; identity, workspace and server guidanc
   assert.equal(work.problem, undefined)
   assert.doesNotMatch(JSON.stringify(work), /access_token|refresh/, "tokens never reach the agent")
   await new Promise(r => setTimeout(r, 30))
-  assert.match(h.tools.get("rhythms_list")!.description, /work: Pat Lee <pat\.lee@acme\.example> in workspace Acme; 8 actions/)
+  assert.match(h.tools.get("rhythms_list")!.description, /work: Pat Lee <pat\.lee@acme\.example> in workspace Acme/)
+  assert.doesNotMatch(h.tools.get("rhythms_list")!.description, /\d+ actions/, "the action count stays out of the tool description")
   assert.ok(h.skills[0]!.content.includes(INSTRUCTIONS.split("\n").at(-1)!), "server guidance added to the skill")
 })
 

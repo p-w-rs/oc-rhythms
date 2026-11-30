@@ -24,9 +24,11 @@ export const USAGE = [
   "Workflow: rhythms_find_actions to find an action (keyword), then names=[...] for its exact parameters, then rhythms_run.",
 ].join("\n")
 
+// The tool description carries only facts that rarely change. Every change of a tool description makes providers
+// re-read every session's whole conversation, so live numbers stay in the tool's result.
 function describe(account: Account, discovery: Discovery | undefined): string {
   const who = discovery?.name ? `${discovery.name}${discovery.email ? ` <${discovery.email}>` : ""}` : "not signed in"
-  return `  ${account.id}: ${who}${discovery?.workspace ? ` in workspace ${discovery.workspace}` : ""}${discovery?.actions ? `; ${discovery.actions} actions` : ""}${account.label ? ` (${account.label})` : ""}${discovery?.error ? ` [problem: ${discovery.error.slice(0, 160)}]` : ""}`
+  return `  ${account.id}: ${who}${discovery?.workspace ? ` in workspace ${discovery.workspace}` : ""}${account.label ? ` (${account.label})` : ""}${discovery?.error ? ` [problem: ${discovery.error.slice(0, 160)}]` : ""}`
 }
 
 export function inventory(accounts: readonly Account[], discovery: Record<string, Discovery>): string {
