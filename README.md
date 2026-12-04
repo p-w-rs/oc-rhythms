@@ -50,6 +50,12 @@ editable in the GUI (`/rhythms`, the Review-pane **+** menu, or **Settings →
 Rhythms**); **Allow always** on a prompt writes allow. Rhythms' own permissions
 still apply.
 
+## In the terminal
+
+The OpenCode TUI has the same view: type `/rhythms` (or pick it in the command palette,
+Ctrl-P). It shows your accounts, browser sign-in, the default account, permissions, and export and import. Secrets are typed into a masked field and go straight to the plugin,
+as in the desktop app; the agent only learns that they are set. The desktop app is unchanged.
+
 ## Install
 
 Requires the current [OpenCode](https://opencode.ai) (2.4.3; CLI or Desktop) and [Pixi](https://pixi.sh); macOS or Linux.
