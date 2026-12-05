@@ -44,6 +44,7 @@ const calls = [
   { name: "rhythms_account_upsert", input: { id: "work", email: "pat.lee@acme.example", label: "Work" } },
   { name: "rhythms_signin", input: { account: "work" } },
   { name: "rhythms_signin", input: { account: "work", wait: 30 } },
+  { name: "rhythms_list", input: {} },
   { name: "rhythms_find_actions", input: { query: "my goals" } },
   { name: "rhythms_run", input: { action: "search_knowledge", arguments: { type: "goal", my_role_in: ["owner"] } } },
   { name: "rhythms_run", input: { action: "delete_goals", arguments: { goal_uuids: ["g-1"] } } },
@@ -114,9 +115,11 @@ try {
   assert.ok(stdout.includes("OC_RHYTHMS_SMOKE_COMPLETE"), "run completed")
   assert.doesNotMatch(stderr, /\[oc-rhythms\] (disabled|could not|tool reload failed|skill not registered)/, "no plugin warnings")
   assert.match(descriptions[0], /No Rhythms accounts are configured yet/)
-  assert.match(descriptions.at(-1), /work: Pat Lee <pat\.lee@acme\.example> in workspace Acme; 8 actions \(Work\)/, "inventory refreshed live")
+  assert.match(descriptions.at(-1), /work: Pat Lee <pat\.lee@acme\.example> in workspace Acme \(Work\)/, "inventory refreshed live")
+  assert.doesNotMatch(descriptions.at(-1), /\d+ actions/, "live data stays out of the tool description (a change would re-read the whole cached request)")
   assert.match(prompts[0], /rhythms/, "the rhythms skill is offered")
   const all = toolResults.join("\n")
+  assert.match(all, /"workspace": "Acme"[\s\S]*?"actions": 8/, "rhythms_list shows the workspace and the action count")
   assert.match(all, /"status": "done"/, "browser sign-in completed")
   assert.match(all, /search_knowledge/)
   assert.match(all, /OBJ-7/, "action ran")
