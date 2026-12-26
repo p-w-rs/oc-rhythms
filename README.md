@@ -46,15 +46,16 @@ to the Rhythms agent (which can act in other connected apps), and edit/remove
 account. By default the agent can read, create and edit (including check-ins)
 without asking. Deletes, sharing and admin changes (invites, teams, time
 periods, labels, publishing), delegating and removing an account ask first. Every cell is
-editable in the GUI (`/rhythms`, the Review-pane **+** menu, or **Settings →
-Rhythms**); **Allow always** on a prompt writes allow. Rhythms' own permissions
+editable in the Rhythms tab of **Settings › Accounts**
+in the Desktop app, or with `/rhythms` in the terminal; **Allow
+always** on a prompt writes allow. Rhythms' own permissions
 still apply.
 
 ## In the terminal
 
 The OpenCode TUI has the same view: type `/rhythms` (or pick it in the command palette,
 Ctrl-P). It shows your accounts, browser sign-in, the default account, permissions, and export and import. Secrets are typed into a masked field and go straight to the plugin,
-as in the desktop app; the agent only learns that they are set. The desktop app is unchanged.
+as in the desktop app; the agent only learns that they are set.
 
 ## Install
 
@@ -65,7 +66,9 @@ pixi exec git clone https://github.com/p-w-rs/oc-rhythms.git && cd oc-rhythms   
 pixi run --locked install          # runs the tests, then installs a verified snapshot into your OpenCode config
 ```
 
-OpenCode picks up the change by itself (or use `/reload`). Then open **Settings → Rhythms** (or `/rhythms` in a session) and add an account, or from a terminal: `pixi run signin work --email you@company.com`.
+OpenCode picks up the change by itself (or use `/reload`).
+Then open **Settings › Accounts › Rhythms** (or `/rhythms` in
+a session) and add an account, or from a terminal: `pixi run signin work --email you@company.com`.
 Agents can also set things up for you when you ask.
 
 ```sh

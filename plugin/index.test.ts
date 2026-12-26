@@ -1,6 +1,6 @@
 import { after, before, test } from "node:test"
 import assert from "node:assert/strict"
-import { mkdtemp, rm } from "node:fs/promises"
+import { mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import type { Plugin } from "@opencode/plugin"
@@ -199,10 +199,14 @@ test("GUI admin: sign-in from the GUI, email, sign-out, export and import", asyn
   assert.ok(!JSON.stringify(state).includes(token), "tokens never reach the GUI")
   await h.rpc().setCells({ changes: [{ entity: "work", capability: "goals-delete", effect: "deny", agent: "*" }] })
   const exported = await h.rpc().exportBundle({ passphrase: "export passphrase 1" })
+  const bundleDir = await mkdtemp(join(tmpdir(), "bundle-"))
+  const bundlePath = join(bundleDir, exported.name)
+  await writeFile(bundlePath, exported.content)
   const other = await host()
   const preview = await other.rpc().previewImport({ content: exported.content, passphrase: "export passphrase 1" })
   assert.deepEqual(preview.accounts, [{ id: "work", status: "added" }])
-  await other.rpc().applyImport({ content: exported.content, passphrase: "export passphrase 1", mode: "merge" })
+  await other.rpc().applyImport({ path: bundlePath, passphrase: "export passphrase 1", mode: "merge" })
+  await rm(bundleDir, { recursive: true, force: true })
   for (let i = 0; i < 100 && !(await other.rpc().state({})).accounts[0]?.who; i++) await new Promise(r => setTimeout(r, 30))
   const imported = await other.rpc().state({})
   assert.equal(imported.accounts[0].who, "Pat Lee", "the imported sign-in works on the new install")
